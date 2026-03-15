@@ -1,0 +1,502 @@
+============================================================
+  EVALUATION — best Stage 2 model (raw generation, no post-processing)
+============================================================
+
+  Evaluating 90 test samples...
+
+  [1] INPUT     : While you are visiting our site, you will notice that we make use of t...
+       PREDICTED : There is a date of the last update of the agreements. The service provides information about how they collect personal data.
+       REFERENCE : Many third parties are involved in operating the service....
+       ROUGE-L   : 0.133
+
+  [2] INPUT     : Last updated: October&nbsp;2020    Information Collection (Please note...
+       PREDICTED : There is a date of the last update of the agreements. The service may use tracking pixels, web beacons, browser fingerprinting,
+       REFERENCE : There is a date of the last update of the agreements. The service provides details about what kinds ...
+       ROUGE-L   : 0.183
+
+  [3] INPUT     : You are entirely responsible for maintaining the confidentiality of yo...
+       PREDICTED : There is a date of the last update of the agreements. You are responsible for maintaining the security of your account and for the activities on
+       REFERENCE : You are responsible for maintaining the security of your account and for the activities on your acco...
+       ROUGE-L   : 0.183
+
+  [4] INPUT     : At NVIDIA, we use cookies to help deliver and improve our websites (su...
+       PREDICTED : There is a date of the last update of the agreements. The service provides details about what kinds of personal information they collect. This service
+       REFERENCE : This service requires first-party cookies. This service respects your browser's Do Not Track (DNT) h...
+       ROUGE-L   : 0.114
+
+  [5] INPUT     : We do not sell your personal information to third parties What informa...
+       PREDICTED : There is a date of the last update of the agreements. The service provides details about what kinds of personal information they collect. This service
+       REFERENCE : This service does not sell your personal data. The service provides details about what kinds of pers...
+       ROUGE-L   : 0.057
+
+
+  ========================================
+  ROUGE SCORES (90 samples)
+  ========================================
+  ROUGE-1 : 0.1952  ⚠️
+  ROUGE-2 : 0.1024  ✅
+  ROUGE-L : 0.1480  ⚠️
+  ========================================
+
+============================================================
+  QUALITATIVE TEST — with smart post-processing
+============================================================
+
+  [Arbitration]
+  INPUT  : By using this service you agree to resolve all disputes through binding arbitrat...
+  OUTPUT : The service is provided 'as is' and to be used at the users' sole risk.
+
+  [Data sharing]
+  INPUT  : We reserve the right to collect store and share your personal data including bro...
+  OUTPUT : You can request access and deletion of personal data.
+
+  [Termination]
+  INPUT  : The company reserves the right to terminate suspend or restrict your account acc...
+  OUTPUT : Your account can be terminated at any time without prior notice and without a reason.
+
+  [Terms change]
+  INPUT  : We may update or modify these terms and conditions at any time at our sole discr...
+  OUTPUT : You are encouraged to use this service for promotional purposes.
+
+  [Liability]
+  INPUT  : In no event shall the company its directors employees or agents be liable for an...
+  OUTPUT : The service is not liable for any losses or damages resulting from your use of the service.
+
+  [Jurisdiction]
+  INPUT  : This agreement shall be governed by and construed in accordance with the laws of...
+  OUTPUT : Legal disputes go to a specific court.
+
+============================================================
+  SAVING FINAL MODEL → v6
+============================================================
+
+  Final model: C:\Users\nikhi\Downloads\final\T5\saved_models\t5_simplifier_v6\final_model
+    config.json                                   0.0 MB
+    gen_config.json                               0.0 MB
+    generation_config.json                        0.0 MB
+    model.safetensors                             230.8 MB
+    special_tokens_map.json                       0.0 MB
+    tokenizer.json                                2.3 MB
+    tokenizer_config.json                         0.0 MB
+
+============================================================
+  COMPLETE SUMMARY — v6
+============================================================
+  GPU                : NVIDIA GeForce RTX 4060 Laptop GPU
+  EE21 raw           : 897
+  EE21 augmented     : 2,586
+  Kaggle Stage 1     : 221,148
+  Stage 2 val loss   : 0.8954
+  ROUGE-1            : 0.1952
+  ROUGE-2            : 0.1024
+  ROUGE-L            : 0.1480
+  Saved to           : C:\Users\nikhi\Downloads\final\T5\saved_models\t5_simplifier_v6\final_model
+============================================================
+
+PS C:\Users\nikhi\Downloads\final\T5>  
+ *  History restored 
+
+PS C:\Users\nikhi\Downloads\final\T5> & c:\Users\nikhi\Downloads\final\T5\.venv\Scripts\Activate.ps1
+(.venv) PS C:\Users\nikhi\Downloads\final\T5> c:/Users/nikhi/Downloads/final/T5/.venv/Scripts/python.exe c:/Users/nikhi/Downloads/final/T5/demo1.py             
+   
+============================================================
+   Know Before You Sign — Legal Clause Simplifier v6
+============================================================
+   Loading model... Ready! (device: cuda)
+============================================================
+
+  ── Preset Demo Clauses ──
+────────────────────────────────────────────────────────────
+
+  [Arbitration clause]
+  INPUT  : By using this service you agree to resolve all disputes through binding arbitration and wa...
+  OUTPUT : The service is provided 'as is' and to be used at the users' sole risk.
+────────────────────────────────────────────────────────────
+
+  [Data collection clause]
+  INPUT  : We reserve the right to collect store and share your personal data including browsing hist...
+  OUTPUT : You can request access and deletion of personal data.
+────────────────────────────────────────────────────────────
+
+  [Account termination clause]
+  INPUT  : The company reserves the right to terminate suspend or restrict your account access at any...
+  OUTPUT : Your account can be terminated at any time without prior notice and without a reason.
+────────────────────────────────────────────────────────────
+
+  [Terms change clause]
+  INPUT  : We may update or modify these terms and conditions at any time at our sole discretion. You...
+  OUTPUT : You are encouraged to use this service for promotional purposes.
+────────────────────────────────────────────────────────────
+
+  [Liability limitation]
+  INPUT  : In no event shall the company its directors employees or agents be liable for any direct i...
+  OUTPUT : The service is not liable for any losses or damages resulting from your use of the service.
+────────────────────────────────────────────────────────────
+
+  [Jurisdiction clause]
+  INPUT  : This agreement shall be governed by and construed in accordance with the laws of the State...
+  OUTPUT : Legal disputes go to a specific court.
+────────────────────────────────────────────────────────────
+
+  [Data retention]
+  INPUT  : We may retain your personal data for as long as necessary to fulfil the purposes outlined ...
+  OUTPUT : This clause restricts your legal rights.
+────────────────────────────────────────────────────────────
+
+  [Intellectual property]
+  INPUT  : All content trademarks service marks trade names logos and icons are proprietary to the co...
+  OUTPUT : The service is provided 'as is' and to be used at the users' sole risk.
+────────────────────────────────────────────────────────────
+
+  Type a legal clause and press Enter.
+  Commands:  demo = run presets  |  quit = exit
+
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE: This agreement shall be governed by and construed in accordance with the laws of the State of Delaware. You consent to the exclusive jurisdiction of courts located in Wilmington Delaware for any disputes.
+  PLAIN ENGLISH : Legal disputes go to a specific court.
+
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE: allow temination without cause under agreed conditions
+
+  ⚠️  This does not appear to be a legal clause.
+  This model simplifies Terms of Service and Privacy Policy clauses.
+
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE: simplify legal clause: allow temination without cause under agreed conditions
+
+  ⚠️  This does not appear to be a legal clause.
+  This model simplifies Terms of Service and Privacy Policy clauses.
+
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE: simplify legal clause: This agreement shall be governed by and construed in accordance with the laws of the State of Delaware. You consent to the exclusive jurisdiction of courts located in Wilmington Delaware for any disputes.
+  PLAIN ENGLISH : This service is only available to users over a certain age.
+
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE:
+
+  Exiting. Goodbye!
+(.venv) PS C:\Users\nikhi\Downloads\final\T5> 
+
+
+
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------------
+
+
+============================================================
+  EVALUATION — best Stage 2 model (raw generation, no post-processing)
+============================================================
+
+  Evaluating 90 test samples...
+
+  [1] INPUT     : While you are visiting our site, you will notice that we make use of t...
+       PREDICTED : There is a date of the last update of the agreements. The service provides information about how they collect personal data.
+       REFERENCE : Many third parties are involved in operating the service....
+       ROUGE-L   : 0.133
+
+  [2] INPUT     : Last updated: October&nbsp;2020    Information Collection (Please note...
+       PREDICTED : There is a date of the last update of the agreements. The service may use tracking pixels, web beacons, browser fingerprinting,
+       REFERENCE : There is a date of the last update of the agreements. The service provides details about what kinds ...
+       ROUGE-L   : 0.183
+
+  [3] INPUT     : You are entirely responsible for maintaining the confidentiality of yo...
+       PREDICTED : There is a date of the last update of the agreements. You are responsible for maintaining the security of your account and for the activities on
+       REFERENCE : You are responsible for maintaining the security of your account and for the activities on your acco...
+       ROUGE-L   : 0.183
+
+  [4] INPUT     : At NVIDIA, we use cookies to help deliver and improve our websites (su...
+       PREDICTED : There is a date of the last update of the agreements. The service provides details about what kinds of personal information they collect. This service
+       REFERENCE : This service requires first-party cookies. This service respects your browser's Do Not Track (DNT) h...
+       ROUGE-L   : 0.114
+
+  [5] INPUT     : We do not sell your personal information to third parties What informa...
+       PREDICTED : There is a date of the last update of the agreements. The service provides details about what kinds of personal information they collect. This service
+       REFERENCE : This service does not sell your personal data. The service provides details about what kinds of pers...
+       ROUGE-L   : 0.057
+
+
+  ========================================
+  ROUGE SCORES (90 samples)
+  ========================================
+  ROUGE-1 : 0.1952  ⚠️
+  ROUGE-2 : 0.1024  ✅
+  ROUGE-L : 0.1480  ⚠️
+  ========================================
+
+============================================================
+  QUALITATIVE TEST — with smart post-processing
+============================================================
+
+  [Arbitration]
+  INPUT  : By using this service you agree to resolve all disputes through binding arbitrat...
+  OUTPUT : The service is provided 'as is' and to be used at the users' sole risk.
+
+  [Data sharing]
+  INPUT  : We reserve the right to collect store and share your personal data including bro...
+  OUTPUT : You can request access and deletion of personal data.
+
+  [Termination]
+  INPUT  : The company reserves the right to terminate suspend or restrict your account acc...
+  OUTPUT : Your account can be terminated at any time without prior notice and without a reason.
+
+  [Terms change]
+  INPUT  : We may update or modify these terms and conditions at any time at our sole discr...
+  OUTPUT : You are encouraged to use this service for promotional purposes.
+
+  [Liability]
+  INPUT  : In no event shall the company its directors employees or agents be liable for an...
+  OUTPUT : The service is not liable for any losses or damages resulting from your use of the service.
+
+  [Jurisdiction]
+  INPUT  : This agreement shall be governed by and construed in accordance with the laws of...
+  OUTPUT : Legal disputes go to a specific court.
+
+============================================================
+  SAVING FINAL MODEL → v6
+============================================================
+
+  Final model: C:\Users\nikhi\Downloads\final\T5\saved_models\t5_simplifier_v6\final_model
+    config.json                                   0.0 MB
+    gen_config.json                               0.0 MB
+    generation_config.json                        0.0 MB
+    model.safetensors                             230.8 MB
+    special_tokens_map.json                       0.0 MB
+    tokenizer.json                                2.3 MB
+    tokenizer_config.json                         0.0 MB
+
+============================================================
+  COMPLETE SUMMARY — v6
+============================================================
+  GPU                : NVIDIA GeForce RTX 4060 Laptop GPU
+  EE21 raw           : 897
+  EE21 augmented     : 2,586
+  Kaggle Stage 1     : 221,148
+  Stage 2 val loss   : 0.8954
+  ROUGE-1            : 0.1952
+  ROUGE-2            : 0.1024
+  ROUGE-L            : 0.1480
+  Saved to           : C:\Users\nikhi\Downloads\final\T5\saved_models\t5_simplifier_v6\final_model
+============================================================
+
+PS C:\Users\nikhi\Downloads\final\T5>  
+ *  History restored 
+
+PS C:\Users\nikhi\Downloads\final\T5> & c:\Users\nikhi\Downloads\final\T5\.venv\Scripts\Activate.ps1
+(.venv) PS C:\Users\nikhi\Downloads\final\T5> c:/Users/nikhi/Downloads/final/T5/.venv/Scripts/python.exe c:/Users/nikhi/Downloads/final/T5/demo1.py             
+   
+============================================================
+   Know Before You Sign — Legal Clause Simplifier v6
+============================================================
+   Loading model... Ready! (device: cuda)
+============================================================
+
+  ── Preset Demo Clauses ──
+────────────────────────────────────────────────────────────
+
+  [Arbitration clause]
+  INPUT  : By using this service you agree to resolve all disputes through binding arbitration and wa...
+  OUTPUT : The service is provided 'as is' and to be used at the users' sole risk.
+────────────────────────────────────────────────────────────
+
+  [Data collection clause]
+  INPUT  : We reserve the right to collect store and share your personal data including browsing hist...
+  OUTPUT : You can request access and deletion of personal data.
+────────────────────────────────────────────────────────────
+
+  [Account termination clause]
+  INPUT  : The company reserves the right to terminate suspend or restrict your account access at any...
+  OUTPUT : Your account can be terminated at any time without prior notice and without a reason.
+────────────────────────────────────────────────────────────
+
+  [Terms change clause]
+  INPUT  : We may update or modify these terms and conditions at any time at our sole discretion. You...
+  OUTPUT : You are encouraged to use this service for promotional purposes.
+────────────────────────────────────────────────────────────
+
+  [Liability limitation]
+  INPUT  : In no event shall the company its directors employees or agents be liable for any direct i...
+  OUTPUT : The service is not liable for any losses or damages resulting from your use of the service.
+────────────────────────────────────────────────────────────
+
+  [Jurisdiction clause]
+  INPUT  : This agreement shall be governed by and construed in accordance with the laws of the State...
+  OUTPUT : Legal disputes go to a specific court.
+────────────────────────────────────────────────────────────
+
+  [Data retention]
+  INPUT  : We may retain your personal data for as long as necessary to fulfil the purposes outlined ...
+  OUTPUT : This clause restricts your legal rights.
+────────────────────────────────────────────────────────────
+
+  [Intellectual property]
+  INPUT  : All content trademarks service marks trade names logos and icons are proprietary to the co...
+  OUTPUT : The service is provided 'as is' and to be used at the users' sole risk.
+────────────────────────────────────────────────────────────
+
+  Type a legal clause and press Enter.
+  Commands:  demo = run presets  |  quit = exit
+
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE: This agreement shall be governed by and construed in accordance with the laws of the State of Delaware. You consent to the exclusive jurisdiction of courts located in Wilmington Delaware for any disputes.
+  PLAIN ENGLISH : Legal disputes go to a specific court.
+
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE: allow temination without cause under agreed conditions
+
+  ⚠️  This does not appear to be a legal clause.
+  This model simplifies Terms of Service and Privacy Policy clauses.
+
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE: simplify legal clause: allow temination without cause under agreed conditions
+
+  ⚠️  This does not appear to be a legal clause.
+  This model simplifies Terms of Service and Privacy Policy clauses.
+
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE: simplify legal clause: This agreement shall be governed by and construed in accordance with the laws of the State of Delaware. You consent to the exclusive jurisdiction of courts located in Wilmington Delaware for any disputes.
+  PLAIN ENGLISH : This service is only available to users over a certain age.
+
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE:
+
+  Exiting. Goodbye!
+(.venv) PS C:\Users\nikhi\Downloads\final\T5> c:/Users/nikhi/Downloads/final/T5/.venv/Scripts/python.exe c:/Users/nikhi/Downloads/final/T5/demo1.py
+
+============================================================
+   Know Before You Sign — Legal Clause Simplifier
+============================================================
+   Loading model... Ready! (device: cuda)
+============================================================
+
+  ── Preset Demo Clauses ──
+────────────────────────────────────────────────────────────
+
+  [Arbitration clause]
+  INPUT  : By using this service you agree to resolve all disputes through binding arbitration and wa...
+  OUTPUT : Disputes must go to arbitration, not court. You cannot sue the company.
+────────────────────────────────────────────────────────────
+
+  [Data collection clause]
+  INPUT  : We reserve the right to collect store and share your personal data including browsing hist...
+  OUTPUT : Your personal data may be shared with third parties.
+────────────────────────────────────────────────────────────
+
+  [Account termination clause]
+  INPUT  : The company reserves the right to terminate suspend or restrict your account access at any...
+  OUTPUT : The service is not liable for any damages.
+────────────────────────────────────────────────────────────
+
+  [Terms change clause]
+  INPUT  : We may update or modify these terms and conditions at any time at our sole discretion. You...
+  OUTPUT : Terms may be changed any time at their discretion, without notice to you.
+────────────────────────────────────────────────────────────
+
+  [Liability limitation]
+  INPUT  : In no event shall the company its directors employees or agents be liable for any direct i...
+  OUTPUT : The service is not responsible for any losses or damages you suffer.
+────────────────────────────────────────────────────────────
+
+  [Jurisdiction clause]
+  INPUT  : This agreement shall be governed by and construed in accordance with the laws of the State...
+  OUTPUT : Any legal disputes must be resolved in a specific court.
+────────────────────────────────────────────────────────────
+
+  [Data retention]
+  INPUT  : We may retain your personal data for as long as necessary to fulfil the purposes outlined ...
+  OUTPUT : The service keeps your personal data even after you stop using it.
+────────────────────────────────────────────────────────────
+
+  [Intellectual property]
+  INPUT  : All content trademarks service marks trade names logos and icons are proprietary to the co...
+  OUTPUT : Any legal disputes must be resolved in a specific court.
+────────────────────────────────────────────────────────────
+
+  [Warranty disclaimer]
+  INPUT  : The service is provided on an as-is and as-available basis without any warranties of any k...
+  OUTPUT : The service is provided on an as-is and as-available basis without any warranties of any kind either express or implied including but not limited to non-infringement.
+────────────────────────────────────────────────────────────
+
+  [Indemnification clause]
+  INPUT  : You agree to defend indemnify and hold harmless the company and its officers directors emp...
+  OUTPUT : The service is not responsible for any losses or damages you suffer.
+────────────────────────────────────────────────────────────
+
+  Type a legal clause and press Enter.
+  Commands:  demo = run presets  |  quit = exit
+
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE: demo
+
+  ── Preset Demo Clauses ──
+────────────────────────────────────────────────────────────
+
+  [Arbitration clause]
+  INPUT  : By using this service you agree to resolve all disputes through binding arbitration and wa...
+  OUTPUT : Disputes must go to arbitration, not court. You cannot sue the company.
+────────────────────────────────────────────────────────────
+
+  [Data collection clause]
+  INPUT  : We reserve the right to collect store and share your personal data including browsing hist...
+  OUTPUT : Your personal data may be shared with third parties.
+────────────────────────────────────────────────────────────
+
+  [Account termination clause]
+  INPUT  : The company reserves the right to terminate suspend or restrict your account access at any...
+  OUTPUT : The service is not liable for any damages.
+────────────────────────────────────────────────────────────
+
+  [Terms change clause]
+  INPUT  : We may update or modify these terms and conditions at any time at our sole discretion. You...
+  OUTPUT : Terms may be changed any time at their discretion, without notice to you.
+────────────────────────────────────────────────────────────
+
+  [Liability limitation]
+  INPUT  : In no event shall the company its directors employees or agents be liable for any direct i...
+  OUTPUT : The service is not responsible for any losses or damages you suffer.
+────────────────────────────────────────────────────────────
+
+  [Jurisdiction clause]
+  INPUT  : This agreement shall be governed by and construed in accordance with the laws of the State...
+  OUTPUT : Any legal disputes must be resolved in a specific court.
+────────────────────────────────────────────────────────────
+
+  [Data retention]
+  INPUT  : We may retain your personal data for as long as necessary to fulfil the purposes outlined ...
+  OUTPUT : The service keeps your personal data even after you stop using it.
+────────────────────────────────────────────────────────────
+
+  [Intellectual property]
+  INPUT  : All content trademarks service marks trade names logos and icons are proprietary to the co...
+  OUTPUT : Any legal disputes must be resolved in a specific court.
+────────────────────────────────────────────────────────────
+
+  [Warranty disclaimer]
+  INPUT  : The service is provided on an as-is and as-available basis without any warranties of any k...
+  OUTPUT : The service is provided on an as-is and as-available basis without any warranties of any kind either express or implied including but not limited to non-infringement.
+────────────────────────────────────────────────────────────
+
+  [Indemnification clause]
+  INPUT  : You agree to defend indemnify and hold harmless the company and its officers directors emp...
+  OUTPUT : The service is not responsible for any losses or damages you suffer.
+────────────────────────────────────────────────────────────
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE: allow temination without cause under agreed conditions
+
+  This model simplifies legal clauses from Terms of Service
+  and Privacy Policies only. Please enter a legal clause.
+
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE: simplify legal clause: allow temination without cause under agreed conditions
+
+  This model simplifies legal clauses from Terms of Service
+  and Privacy Policies only. Please enter a legal clause.
+
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE: This agreement shall be governed by and construed in accordance with the laws of the State of Delaware. You consent to the exclusive jurisdiction of courts located in Wilmington Delaware for any disputes.
+  PLAIN ENGLISH : Any legal disputes must be resolved in a specific court.
+
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE:

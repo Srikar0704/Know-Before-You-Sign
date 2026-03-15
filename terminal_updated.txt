@@ -1,0 +1,361 @@
+(.venv) PS C:\Users\nikhi\Downloads\final\T5> c:/Users/nikhi/Downloads/final/T5/.venv/Scripts/python.exe c:/Users/nikhi/Downloads/final/T5/t5_simplifier_pytorch.py
+============================================================
+    T5 Legal Simplifier — FINAL VERSION
+    Goal: Legal clauses → Plain English
+============================================================
+    PyTorch : 2.5.1+cu121
+    Device  : cuda
+    GPU     : NVIDIA GeForce RTX 4060 Laptop GPU
+    VRAM    : 8.0 GB
+============================================================
+
+[STEP 1/7] Loading EE21/ToS-Summaries...
+           EE21 samples : 897
+           Sample target: Users should revisit the terms periodically, although in case of material changes, the service will 
+
+[STEP 2/7] Loading mteb/legal_summarization...
+Downloading readme: 7.28kB [00:00, 211kB/s]
+Downloading data: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████| 26.8k/26.8k [00:00<00:00, 35.0kB/s]
+Generating test split: 100%|███████████████████████████████████████████████████████████████████████████████████████| 439/439 [00:00<00:00, 30391.00 examples/s] 
+           ⚠️  Could not load mteb dataset: Unknown split "train". Should be one of ['test'].
+           Continuing with EE21 only
+
+[STEP 3/7] Combining gold datasets...
+           EE21 samples   : 897
+           MTEB samples   : 0
+           Combined total : 897
+           Train : 717
+           Val   : 90
+           Test  : 90
+
+[STEP 4/7] Loading Kaggle corpus...
+           Files: 9491
+           Processing... 1000 2000 3000 4000 5000 6000 7000 8000 9000 9491 done!
+           Kaggle chunks: 221,611
+
+[STEP 5/7] Tokenizer setup...
+           Vocab: 32,100
+
+[STEP 6/7] Loading t5-small (dropout=0.1)...
+           Params: 60,506,624 | Size: 231 MB
+
+[STEP 7/7 — Stage 1] Kaggle domain pre-training...
+
+============================================================
+  Stage 1 Kaggle
+  Epochs: 1 | Batch: 16 | LR: 5e-05
+  Train : 221,611 | Steps/ep: 13,850
+============================================================
+
+  Stage 1 Kaggle | Ep 1 | Step 500/13,851 | Loss: 1.2769
+  Stage 1 Kaggle | Ep 1 | Step 1,000/13,851 | Loss: 0.8992
+  Stage 1 Kaggle | Ep 1 | Step 1,500/13,851 | Loss: 0.6924
+  Stage 1 Kaggle | Ep 1 | Step 2,000/13,851 | Loss: 0.5717
+  Stage 1 Kaggle | Ep 1 | Step 2,500/13,851 | Loss: 0.4924
+  Stage 1 Kaggle | Ep 1 | Step 3,000/13,851 | Loss: 0.4352
+  Stage 1 Kaggle | Ep 1 | Step 3,500/13,851 | Loss: 0.3914
+  Stage 1 Kaggle | Ep 1 | Step 4,000/13,851 | Loss: 0.3572
+  Stage 1 Kaggle | Ep 1 | Step 4,500/13,851 | Loss: 0.3294
+  Stage 1 Kaggle | Ep 1 | Step 5,000/13,851 | Loss: 0.3063
+  Stage 1 Kaggle | Ep 1 | Step 5,500/13,851 | Loss: 0.2871
+  Stage 1 Kaggle | Ep 1 | Step 6,000/13,851 | Loss: 0.2706
+  Stage 1 Kaggle | Ep 1 | Step 6,500/13,851 | Loss: 0.2562
+  Stage 1 Kaggle | Ep 1 | Step 7,000/13,851 | Loss: 0.2438
+  Stage 1 Kaggle | Ep 1 | Step 7,500/13,851 | Loss: 0.2330
+  Stage 1 Kaggle | Ep 1 | Step 8,000/13,851 | Loss: 0.2235
+  Stage 1 Kaggle | Ep 1 | Step 8,500/13,851 | Loss: 0.2148
+  Stage 1 Kaggle | Ep 1 | Step 9,000/13,851 | Loss: 0.2071
+  Stage 1 Kaggle | Ep 1 | Step 9,500/13,851 | Loss: 0.2002
+  Stage 1 Kaggle | Ep 1 | Step 10,000/13,851 | Loss: 0.1938
+  Stage 1 Kaggle | Ep 1 | Step 10,500/13,851 | Loss: 0.1881
+  Stage 1 Kaggle | Ep 1 | Step 11,000/13,851 | Loss: 0.1829
+  Stage 1 Kaggle | Ep 1 | Step 11,500/13,851 | Loss: 0.1780
+  Stage 1 Kaggle | Ep 1 | Step 12,000/13,851 | Loss: 0.1735
+  Stage 1 Kaggle | Ep 1 | Step 12,500/13,851 | Loss: 0.1694
+  Stage 1 Kaggle | Ep 1 | Step 13,000/13,851 | Loss: 0.1656
+  Stage 1 Kaggle | Ep 1 | Step 13,500/13,851 | Loss: 0.1620
+
+  Ep 1/1 | Train: 0.1597 | Val: 5.4352 | Gap: 34.0x ← best ✅ saved
+
+
+  Stage 1 Kaggle complete | Best val loss: 5.4352
+
+  Loading Stage 1 model for Stage 2...
+
+[STEP 7/7 — Stage 2] Gold dataset fine-tuning...
+           717 gold samples with SHORT targets
+           This teaches the model to produce concise plain English
+
+============================================================
+  Stage 2 Gold
+  Epochs: 30 | Batch: 8 | LR: 3e-05
+  Train : 717 | Steps/ep: 89
+============================================================
+
+
+  Ep 1/30 | Train: 5.1247 | Val: 5.1339 | Gap: 1.0x ← best ✅ saved
+
+
+  Ep 2/30 | Train: 4.6751 | Val: 4.3055 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 3/30 | Train: 3.8940 | Val: 3.3798 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 4/30 | Train: 3.2758 | Val: 2.8465 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 5/30 | Train: 2.9124 | Val: 2.5374 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 6/30 | Train: 2.6820 | Val: 2.3374 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 7/30 | Train: 2.5196 | Val: 2.1985 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 8/30 | Train: 2.3920 | Val: 2.0989 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 9/30 | Train: 2.2971 | Val: 2.0152 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 10/30 | Train: 2.2163 | Val: 1.9440 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 11/30 | Train: 2.1530 | Val: 1.8924 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 12/30 | Train: 2.1019 | Val: 1.8470 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 13/30 | Train: 2.0460 | Val: 1.8035 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 14/30 | Train: 1.9962 | Val: 1.7657 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 15/30 | Train: 1.9501 | Val: 1.7330 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 16/30 | Train: 1.9258 | Val: 1.7035 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 17/30 | Train: 1.8838 | Val: 1.6840 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 18/30 | Train: 1.8733 | Val: 1.6640 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 19/30 | Train: 1.8404 | Val: 1.6459 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 20/30 | Train: 1.8364 | Val: 1.6302 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 21/30 | Train: 1.8139 | Val: 1.6184 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 22/30 | Train: 1.8019 | Val: 1.6100 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 23/30 | Train: 1.7841 | Val: 1.6038 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 24/30 | Train: 1.7894 | Val: 1.5986 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 25/30 | Train: 1.7731 | Val: 1.5945 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 26/30 | Train: 1.7749 | Val: 1.5922 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 27/30 | Train: 1.7731 | Val: 1.5905 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 28/30 | Train: 1.7722 | Val: 1.5895 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 29/30 | Train: 1.7681 | Val: 1.5892 | Gap: 0.9x ← best ✅ saved
+
+
+  Ep 30/30 | Train: 1.7740 | Val: 1.5891 | Gap: 0.9x ← best ✅ saved
+
+
+  Stage 2 Gold complete | Best val loss: 1.5891
+
+============================================================
+  EVALUATION — best model
+============================================================
+
+  Evaluating 90 test samples...
+
+  [1] INPUT     : While you are visiting our site, you will notice that we make use of t...
+       PREDICTED : You are visiting third-party sites such as Instagram, Facebook, YouTube, Twitter, and Google Maps for information about Burger King.
+       REFERENCE : Many third parties are involved in operating the service.
+       ROUGE-L   : 0.138
+
+  [2] INPUT     : Last updated: October&nbsp;2020    Information Collection (Please note...
+       PREDICTED : There is a date of the last update of the agreements. The service provides information about what kinds of personal information they collect.
+       REFERENCE : There is a date of the last update of the agreements. The service provides details about what kinds
+       ROUGE-L   : 0.957
+
+  [3] INPUT     : You are entirely responsible for maintaining the confidentiality of yo...
+       PREDICTED : There is a date of the last update of the agreements. You are responsible for maintaining the confidentiality of your account and for any illegal purpose.
+       REFERENCE : You are responsible for maintaining the security of your account and for the activities on your acco
+       ROUGE-L   : 0.491
+
+  [4] INPUT     : At NVIDIA, we use cookies to help deliver and improve our websites (su...
+       PREDICTED : There is a date of the last update of the agreements. This service uses third-party cookies to track your activity.
+       REFERENCE : This service requires first-party cookies. This service respects your browser's Do Not Track (DNT) h
+       ROUGE-L   : 0.263
+
+  [5] INPUT     : We do not sell your personal information to third parties What informa...
+       PREDICTED : There is a date of the last update of the agreements. This service does not sell your personal data.
+       REFERENCE : This service does not sell your personal data. The service provides details about what kinds of pers
+       ROUGE-L   : 0.410
+
+
+  ========================================
+  ROUGE SCORES (90 samples)
+  ========================================
+  ROUGE-1 : 0.3497  ✅
+  ROUGE-2 : 0.1653  ✅
+  ROUGE-L : 0.2830  ✅
+  ========================================
+
+============================================================
+  QUALITATIVE TEST — Plain English Output
+============================================================
+
+  [Arbitration]
+  INPUT  : By using this service you agree to resolve all disputes through binding arbitrat...
+  OUTPUT : You agree to resolve disputes through binding arbitration and waive your right to participate in class action lawsuits.
+
+  [Data sharing]
+  INPUT  : We reserve the right to collect store and share your personal data including bro...
+  OUTPUT : You are granted a limited licence to use this service. This service may sell your personal data to third-party advertisers.
+
+  [Termination]
+  INPUT  : The company reserves the right to terminate suspend or restrict your account acc...
+  OUTPUT : There is a date of the last update of the agreements. You are not responsible for any harm you experience.
+
+  [Terms change]
+  INPUT  : We may update or modify these terms and conditions at any time at our sole discr...
+  OUTPUT : There is a date of the last update of the agreements. The service may change its terms at any time, without notice to you.
+
+  [Liability]
+  INPUT  : In no event shall the company its directors employees or agents be liable for an...
+  OUTPUT : The company is not responsible for any direct indirect or punitive damages arising from your use of this service.
+
+  [Jurisdiction]
+  INPUT  : This agreement shall be governed by and construed in accordance with the laws of...
+  OUTPUT : Legal disputes go to a specific court chosen by the company. The service is provided without any guarantees.
+
+  [Auto-renewal]
+  INPUT  : Your subscription will automatically renew at the end of each billing period unl...
+  OUTPUT : Your subscription renews automatically unless you cancel at least 24 hours before the date of the renewal.
+
+  [Indemnification]
+  INPUT  : You agree to indemnify defend and hold harmless the company from any claims dama...
+  OUTPUT : You agree to defend and hold harmless the company from any claims or legal costs arising from your use of the service.
+
+============================================================
+  SAVING FINAL MODEL
+============================================================
+
+  Final model: C:\Users\nikhi\Downloads\final\T5\saved_models\t5_simplifier_final\final_model
+    config.json                                   0.0 MB
+    gen_config.json                               0.0 MB
+    generation_config.json                        0.0 MB
+    model.safetensors                             230.8 MB
+    special_tokens_map.json                       0.0 MB
+    tokenizer.json                                2.3 MB
+    tokenizer_config.json                         0.0 MB
+
+============================================================
+  COMPLETE SUMMARY
+============================================================
+  GPU            : NVIDIA GeForce RTX 4060 Laptop GPU
+  EE21 samples   : 897
+  MTEB samples   : 0
+  Gold train     : 717
+  Kaggle Stage 1 : 221,611
+  Val loss       : 1.5891
+  ROUGE-1        : 0.3497
+  ROUGE-2        : 0.1653
+  ROUGE-L        : 0.2830
+  Saved to       : C:\Users\nikhi\Downloads\final\T5\saved_models\t5_simplifier_final\final_model
+============================================================
+
+(.venv) PS C:\Users\nikhi\Downloads\final\T5> c:/Users/nikhi/Downloads/final/T5/.venv/Scripts/python.exe c:/Users/nikhi/Downloads/final/T5/demo1.py             
+   
+============================================================
+   Know Before You Sign — Legal Clause Simplifier
+============================================================
+   Loading model from: C:\Users\nikhi\Downloads\final\T5\saved_models\t5_simplifier_v5\final_model
+   Ready! (device: cuda)
+============================================================
+
+  Preset demo clauses:
+
+────────────────────────────────────────────────────────────
+
+  [Arbitration clause]
+  INPUT  : By using this service you agree to resolve all disputes through binding arbitration and wa...
+  OUTPUT : Disputes must go to arbitration. You cannot take the company to court.
+────────────────────────────────────────────────────────────
+
+  [Data collection]
+  INPUT  : We reserve the right to collect store and share your personal data including browsing hist...
+  OUTPUT : Your personal data may be shared with third parties.
+────────────────────────────────────────────────────────────
+
+  [Account termination]
+  INPUT  : The company reserves the right to terminate suspend or restrict your account access at any...
+  OUTPUT : The service is not liable for any damages.
+────────────────────────────────────────────────────────────
+
+  [Terms change]
+  INPUT  : We may update or modify these terms and conditions at any time at our sole discretion. You...
+  OUTPUT : Terms may be changed any time at their discretion, without notice to you.
+────────────────────────────────────────────────────────────
+
+  [Liability limitation]
+  INPUT  : In no event shall the company its directors employees or agents be liable for any direct i...
+  OUTPUT : The company is not responsible for any loss or harm you experience.
+────────────────────────────────────────────────────────────
+
+  [Jurisdiction]
+  INPUT  : This agreement shall be governed by and construed in accordance with the laws of the State...
+  OUTPUT : The company is not responsible for failures caused by events outside their control like war, disasters, or government actions.
+────────────────────────────────────────────────────────────
+
+  [Data retention]
+  INPUT  : We may retain your personal data for as long as necessary to fulfil the purposes outlined ...
+  OUTPUT : The company keeps your personal data even after you stop using the service.
+────────────────────────────────────────────────────────────
+
+  [Intellectual property]
+  INPUT  : All content trademarks service marks trade names logos and icons are proprietary to the co...
+  OUTPUT : Any legal disputes must be handled in a specific court chosen by the company.
+────────────────────────────────────────────────────────────
+
+  [Warranty disclaimer]
+  INPUT  : The service is provided on an as-is and as-available basis without any warranties of any k...
+  OUTPUT : The company is not responsible for failures caused by events outside their control like war, disasters, or government actions.
+────────────────────────────────────────────────────────────
+
+  [Indemnification]
+  INPUT  : You agree to defend indemnify and hold harmless the company and its officers directors emp...
+  OUTPUT : The service is provided.
+────────────────────────────────────────────────────────────
+
+  Type any legal clause and press Enter.
+  You can also type the clause with or without a prefix like
+  'simplify legal clause:' — both work the same way.
+  Commands: demo = rerun presets  |  quit = exit
+
+────────────────────────────────────────────────────────────
+  YOUR CLAUSE:
